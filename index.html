@@ -176,7 +176,7 @@ async function capturer() {
     const q = coins.map(c => [c[0]*(src.width-1), c[1]*(src.height-1)]);
     const long = (i, j) => Math.hypot(q[i][0]-q[j][0], q[i][1]-q[j][1]);
     let w = (long(0,1)+long(3,2))/2, h = (long(0,3)+long(1,2))/2;
-    const k = Math.min(1, 1920/w);
+    const k = Math.min(1, 3840/w);
     w = Math.max(2, Math.round(w*k)); h = Math.max(2, Math.round(h*k));
     const P = projection(q), out = new ImageData(w, h), d = src.data, W = src.width;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -190,7 +190,7 @@ async function capturer() {
     const c = document.createElement('canvas');
     c.width = w; c.height = h;
     c.getContext('2d').putImageData(out, 0, 0);
-    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+    const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .95));
     await base('readwrite', s => s.add({ donnees: blob, w, h, date: Date.now() }));
     await afficher();
     dire('Diapo enregistrée à ' + new Date().toLocaleTimeString('fr'));
